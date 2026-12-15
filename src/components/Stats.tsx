@@ -4,9 +4,9 @@ interface Stat {
 }
 
 const stats: Stat[] = [
-  { value: '40+', label: 'Proyectos entregados' },
-  { value: '98%', label: 'Clientes satisfechos' },
-  { value: '5x',  label: 'Velocidad de entrega' },
+  { value: '72 h',    label: 'Diagnóstico inicial' },
+  { value: '2 en 1',  label: 'Procesos y software' },
+  { value: '90 días', label: 'Plan de acción incluido' },
 ]
 
 export default function Stats() {
@@ -20,7 +20,7 @@ export default function Stats() {
               i > 0 ? 'border-t md:border-t-0 md:border-l border-border' : ''
             }`}
           >
-            <div className="font-display font-bold text-5xl text-accent tracking-tight leading-none">
+            <div className="font-display font-bold text-4xl lg:text-5xl text-accent tracking-tight leading-none">
               {value}
             </div>
             <div className="text-muted text-sm mt-2">{label}</div>

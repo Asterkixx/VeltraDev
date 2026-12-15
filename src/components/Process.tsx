@@ -7,23 +7,27 @@ interface Step {
 const steps: Step[] = [
   {
     num: '01',
-    title: 'Descubrimiento',
-    description: 'Entendemos tu negocio, usuarios y objetivos antes de escribir una sola línea de código.',
+    title: 'Diagnóstico',
+    description:
+      'Revisamos procesos, datos y herramientas. Entregamos hallazgos priorizados por impacto, no una lista de deseos.',
   },
   {
     num: '02',
-    title: 'Arquitectura',
-    description: 'Diseñamos la solución técnica más apropiada: stack, infraestructura y plan de entrega.',
+    title: 'Propuesta',
+    description:
+      'Alcance, entregables, cronograma y precio. Sabes qué recibes y cuándo, antes de firmar.',
   },
   {
     num: '03',
-    title: 'Desarrollo',
-    description: 'Sprints cortos con entregas reales. Feedback frecuente para iterar rápido y con precisión.',
+    title: 'Implementación',
+    description:
+      'Sprints cortos con entregas reales. Cambiamos el proceso y construimos el sistema que lo sostiene.',
   },
   {
     num: '04',
-    title: 'Lanzamiento',
-    description: 'Despliegue, monitoreo y soporte. Tu producto en producción, estable y listo para escalar.',
+    title: 'Medición',
+    description:
+      'Comparamos contra la línea base que levantamos al inicio y documentamos el resultado.',
   },
 ]
 
@@ -33,10 +37,11 @@ export default function Process() {
       <div className="max-w-6xl mx-auto">
         <p className="text-accent text-xs font-medium tracking-widest mb-4">Cómo trabajamos</p>
         <h2 className="font-display font-bold text-4xl lg:text-5xl tracking-tight mb-4">
-          De la idea al lanzamiento
+          Del diagnóstico a la mejora medida
         </h2>
         <p className="text-muted text-base leading-relaxed max-w-xl mb-14">
-          Un proceso claro y sin sorpresas. Sabrás exactamente en qué etapa está tu proyecto en cada momento.
+          Un proceso claro y sin sorpresas. Sabes en qué etapa está tu proyecto y
+          qué recibes en cada una.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">

@@ -4,13 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg:      '#070D12',
-        surface: '#0E1A22',
-        border:  '#182430',
-        accent:  '#00D4C8',
-        accent2: '#0D7A6B',
-        muted:   '#6B8899',
-        primary: '#E8F0F5',
+        bg:       'rgb(var(--color-bg) / <alpha-value>)',
+        accent:   'rgb(var(--color-accent) / <alpha-value>)',
+        accent2:  'rgb(var(--color-accent-2) / <alpha-value>)',
+        surface:  'var(--color-surface)',
+        border:   'var(--color-border)',
+        muted:    'var(--color-muted)',
+        primary:  'var(--color-primary)',
       },
       fontFamily: {
         display: ['"Space Grotesk"', 'sans-serif'],

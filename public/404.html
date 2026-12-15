@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página no encontrada — Veltra Dev</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #070d12;
+        --primary: #e8f0f5;
+        --muted: #6b8899;
+        --accent: #00d4c8;
+        --border: #182430;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background:
+          radial-gradient(ellipse 60% 50% at 70% 35%, rgba(0, 212, 200, 0.08) 0%, transparent 60%),
+          var(--bg);
+        color: var(--primary);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        text-align: center;
+      }
+      .code {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 16px;
+      }
+      h1 {
+        font-size: clamp(28px, 6vw, 44px);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin: 0 0 14px;
+      }
+      p { color: var(--muted); font-size: 15px; margin: 0 0 32px; }
+      a {
+        display: inline-block;
+        padding: 12px 28px;
+        border-radius: 10px;
+        background: var(--accent);
+        color: var(--bg);
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none;
+      }
+      a:hover { opacity: 0.85; }
+      a:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="code">Error 404</p>
+      <h1>Esta página no existe</h1>
+      <p>El enlace puede estar roto o la página se movió.</p>
+      <a href="/">Volver al inicio</a>
+    </main>
+  </body>
+</html>

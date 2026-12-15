@@ -3,11 +3,102 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/png" href="/logo.png" />
+
+    <title>Veltra Dev — Diagnóstico de procesos y software a medida</title>
+    <meta
+      name="description"
+      content="Auditoría de procesos, digitalización y software a medida para PYMEs. Diagnosticamos tu operación y construimos el sistema que la hace funcionar."
+    />
+    <meta name="author" content="Veltra Dev" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="__SITE_URL__/" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Veltra Dev" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content="Veltra Dev — Procesos que funcionan, software que los sostiene" />
+    <meta
+      property="og:description"
+      content="Diagnóstico de procesos, digitalización y software a medida. Un solo proveedor, del hallazgo al deploy."
+    />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Veltra Dev — diagnóstico de procesos y software a medida" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Veltra Dev — Procesos que funcionan, software que los sostiene" />
+    <meta
+      name="twitter:description"
+      content="Diagnóstico de procesos, digitalización y software a medida. Un solo proveedor, del hallazgo al deploy."
+    />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+    <meta name="twitter:image:alt" content="Veltra Dev — diagnóstico de procesos y software a medida" />
+
+    <!-- Color de la barra del navegador según el tema -->
+    <meta name="theme-color" content="#070D12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-    <title>Veltra Dev — Software que avanza</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Veltra Dev",
+        "url": "__SITE_URL__/",
+        "logo": "__SITE_URL__/logo-512.png",
+        "description": "Consultoría en procesos, digitalización y desarrollo de software a medida para pequeñas y medianas empresas.",
+        "areaServed": { "@type": "Country", "name": "Colombia" },
+        "knowsLanguage": ["es"],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+573244217700",
+          "email": "contacto@veltradev.com",
+          "availableLanguage": ["es"]
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Servicios de consultoría y desarrollo",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diagnóstico y auditoría de procesos" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Digitalización y madurez digital" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mejora continua, Lean y calidad" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aplicaciones web a medida" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automatización de reportes y flujos" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tableros de indicadores" } }
+          ]
+        }
+      }
+    </script>
+
+    <script>
+      // Aplica el tema antes del primer paint para evitar el flash.
+      // La clave y la lógica deben coincidir con src/hooks/useTheme.ts
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('veltra-theme')
+          var dark = stored
+            ? stored === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+          document.documentElement.classList.toggle('dark', dark)
+        } catch (e) {
+          /* almacenamiento bloqueado: useTheme resuelve el tema al montar */
+        }
+      })()
+    </script>
   </head>
   <body class="bg-bg text-primary font-body antialiased">
     <div id="root"></div>

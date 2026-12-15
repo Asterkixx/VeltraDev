@@ -1,0 +1,30 @@
+# Cabeceras de Cloudflare Pages
+# https://developers.cloudflare.com/pages/configuration/headers/
+#
+# Nota: Cloudflare solo acepta el comodín * al final de la ruta.
+# Patrones como /*.png se ignoran en silencio, por eso las imágenes
+# se listan una por una.
+
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# Assets con hash en el nombre: inmutables
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Imágenes estáticas
+/og-image.png
+  Cache-Control: public, max-age=604800
+
+/favicon-32.png
+  Cache-Control: public, max-age=604800
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800
+
+/logo-512.png
+  Cache-Control: public, max-age=604800

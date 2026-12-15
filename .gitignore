@@ -1,3 +1,32 @@
-_archivo/
-veltra-dev/
+# Dependencias
 node_modules/
+
+# Copias archivadas (no forman parte del sitio)
+_archivo/
+
+# Build
+dist/
+dist-ssr/
+*.local
+
+# Entorno
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Cloudflare
+.wrangler/
+
+# Editor / SO
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

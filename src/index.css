@@ -6,8 +6,56 @@
   html {
     scroll-behavior: smooth;
   }
+  /* El navbar es fijo: sin esto los anclajes quedan debajo de él */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+  /* Foco visible y consistente en ambos temas */
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-accent));
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
   h1, h2, h3, h4 {
     font-family: 'Space Grotesk', sans-serif;
+  }
+
+  :root {
+    color-scheme: light;
+
+    --color-bg: 255 255 255;
+    --color-surface: #f6f9fb;
+    --color-border: #e2e8f0;
+    /* #0F766E — 5.5:1 sobre blanco, pasa AA para texto y botones */
+    --color-accent: 15 118 110;
+    --color-accent-2: 13 148 136;
+    /* #4E6B7C — 5.3:1 sobre bg-surface, pasa AA para texto normal */
+    --color-muted: #4e6b7c;
+    --color-primary: #0f1720;
+
+    --color-surface-hover: #e9eef5;
+
+    --glow-accent: rgba(13, 148, 136, 0.08);
+    --glow-deep: rgba(13, 148, 136, 0.05);
+    --glow-ring: rgba(13, 148, 136, 0);
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    --color-bg: 7 13 18;
+    --color-surface: #0e1a22;
+    --color-border: #182430;
+    --color-accent: 0 212 200;
+    --color-accent-2: 13 122 107;
+    --color-muted: #6b8899;
+    --color-primary: #e8f0f5;
+
+    --color-surface-hover: #111e28;
+
+    --glow-accent: rgba(0, 212, 200, 0.07);
+    --glow-deep: rgba(4, 40, 39, 0.72);
+    --glow-ring: rgba(0, 212, 201, 0);
   }
 }
 
@@ -27,4 +75,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fade-up { animation: none; }
+  html { scroll-behavior: auto; }
 }
