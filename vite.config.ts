@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import { FAQS } from './src/lib/faq'
 
 /**
  * En `vite dev` no existen las Cloudflare Pages Functions, así que
@@ -46,6 +47,29 @@ function injectSiteUrl(siteUrl: string): Plugin {
   }
 }
 
+/** Inyecta el JSON-LD de FAQPage con las mismas preguntas que se ven en el sitio. */
+function faqJsonLd(): Plugin {
+  const data = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  }).replace(/</g, '\\u003c')
+
+  return {
+    name: 'faq-jsonld',
+    transformIndexHtml(html) {
+      return html.replace(
+        '</head>',
+        `    <script type="application/ld+json">${data}</script>\n  </head>`,
+      )
+    },
+  }
+}
+
 /** Genera robots.txt y sitemap.xml a partir del mismo dominio. */
 function seoFiles(siteUrl: string): Plugin {
   return {
@@ -81,6 +105,6 @@ export default defineConfig(({ mode }) => {
   const siteUrl = (env.VITE_SITE_URL || 'https://veltradev.com').replace(/\/+$/, '')
 
   return {
-    plugins: [react(), devContactApi(), injectSiteUrl(siteUrl), seoFiles(siteUrl)],
+    plugins: [react(), devContactApi(), injectSiteUrl(siteUrl), faqJsonLd(), seoFiles(siteUrl)],
   }
 })
