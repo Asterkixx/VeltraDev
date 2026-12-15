@@ -60,7 +60,16 @@
         "url": "__SITE_URL__/",
         "logo": "__SITE_URL__/logo-512.png",
         "description": "Consultoría en procesos, digitalización y desarrollo de software a medida para pequeñas y medianas empresas.",
-        "areaServed": { "@type": "Country", "name": "Colombia" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Barranquilla",
+          "addressRegion": "Atlántico",
+          "addressCountry": "CO"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Barranquilla" },
+          { "@type": "Country", "name": "Colombia" }
+        ],
         "knowsLanguage": ["es"],
         "contactPoint": {
           "@type": "ContactPoint",

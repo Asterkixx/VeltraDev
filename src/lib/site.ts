@@ -11,8 +11,8 @@ export const SITE = {
   /** Número en formato internacional, sin '+' ni espacios. */
   whatsapp: '573244217700',
 
-  /** TODO: ajustar a la ciudad si se quiere SEO local. */
-  location: 'Colombia',
+  /** Ciudad que se muestra en el footer. */
+  location: 'Barranquilla, Colombia',
 
   /**
    * Link de agenda (Cal.com / Calendly), por ejemplo https://cal.com/veltradev.
