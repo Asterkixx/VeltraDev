@@ -16,10 +16,12 @@ export const SITE = {
 
   /**
    * Link de agenda (Cal.com / Calendly), por ejemplo https://cal.com/veltradev.
-   * Mientras esté vacío, el CTA principal usa WhatsApp con mensaje precargado
-   * y el secundario lleva al formulario: nunca queda un enlace muerto.
+   * Se toma de `VITE_AGENDA_URL` para poder activarlo desde Cloudflare sin
+   * tocar código. Mientras esté vacío, el CTA principal usa WhatsApp con
+   * mensaje precargado y el secundario lleva al formulario: nunca queda un
+   * enlace muerto.
    */
-  agendaUrl: '',
+  agendaUrl: import.meta.env.VITE_AGENDA_URL || '',
 }
 
 /** Dominio público, sin barra final. Se configura con VITE_SITE_URL. */

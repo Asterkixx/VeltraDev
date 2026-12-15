@@ -42,7 +42,8 @@ veltra-dev/
 │   ├── favicon-32.png
 │   └── apple-touch-icon.png
 ├── scripts/
-│   └── generate-assets.ps1   genera logo, favicons y og-image
+│   ├── generate-assets.ps1   genera logo, favicons y og-image
+│   └── prerender.mjs         deja el HTML estático dentro de #root al compilar
 ├── src/
 │   ├── components/
 │   │   ├── Navbar.tsx        nav fijo + menú móvil + toggle de tema
@@ -78,6 +79,7 @@ Copiar `.env.example` a `.env` para desarrollo.
 |---|---|---|
 | `VITE_SITE_URL` | cliente | Dominio público. Alimenta canonical, OG, JSON-LD, `robots.txt` y `sitemap.xml` |
 | `VITE_TURNSTILE_SITE_KEY` | cliente | Site key de Turnstile. Vacío = sin widget |
+| `VITE_AGENDA_URL` | cliente | Link de agenda (Cal.com/Calendly). Vacío = CTA por WhatsApp |
 | `RESEND_API_KEY` | servidor | Clave de Resend para enviar los correos |
 | `CONTACT_TO` | servidor | Correo que recibe los mensajes |
 | `CONTACT_FROM` | servidor | Remitente verificado en Resend |

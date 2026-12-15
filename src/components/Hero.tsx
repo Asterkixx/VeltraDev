@@ -61,12 +61,14 @@ export default function Hero() {
                 background: 'radial-gradient(ellipse at center, var(--glow-ring) 0%, transparent 50%)',
               }}
             />
+            {/* React 18 no reconoce `fetchPriority`: el atributo va en
+                minúsculas para llegar al DOM sin advertencias. */}
             <img
               src={logo}
               alt="Veltra Dev"
               width={700}
               height={700}
-              fetchPriority="high"
+              {...{ fetchpriority: 'high' }}
               decoding="async"
               className="relative z-10 w-full h-full object-contain"
             />
