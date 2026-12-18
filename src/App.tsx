@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Navbar     from './components/Navbar'
 import Hero       from './components/Hero'
 import Stats      from './components/Stats'
@@ -6,10 +7,16 @@ import Areas      from './components/Areas'
 import Process    from './components/Process'
 import Diagnostico from './components/Diagnostico'
 import Faq        from './components/Faq'
+import Collab     from './components/Collab'
 import Contact    from './components/Contact'
 import Footer     from './components/Footer'
+import type { Need } from './lib/contact'
 
 export default function App() {
+  // "at" cambia en cada clic para que Contact vuelva a aplicar la necesidad
+  // aunque ya se hubiera elegido antes.
+  const [contactPreset, setContactPreset] = useState<{ need: Need; at: number } | null>(null)
+
   return (
     <>
       <a
@@ -27,7 +34,12 @@ export default function App() {
         <Process />
         <Diagnostico />
         <Faq />
-        <Contact />
+        <Collab
+          onCollaborate={() =>
+            setContactPreset({ need: 'colaboracion', at: Date.now() })
+          }
+        />
+        <Contact preset={contactPreset} />
       </main>
       <Footer />
     </>

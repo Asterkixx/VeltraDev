@@ -2,6 +2,7 @@ export const NEEDS = [
   { value: 'diagnostico', label: 'Diagnóstico y auditoría de procesos' },
   { value: 'digitalizacion', label: 'Digitalización' },
   { value: 'software', label: 'Software a medida' },
+  { value: 'colaboracion', label: 'Quiero colaborar / trabajar contigo' },
   { value: 'otro', label: 'Otro' },
 ] as const
 

@@ -7,6 +7,7 @@ const navLinks = [
   { label: 'Proceso', href: '#proceso' },
   { label: 'Diagnóstico', href: '#diagnostico' },
   { label: 'Preguntas', href: '#preguntas' },
+  { label: 'Colabora', href: '#colabora' },
   { label: 'Contacto', href: '#contacto' },
 ]
 

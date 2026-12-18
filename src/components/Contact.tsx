@@ -18,12 +18,17 @@ const fieldClass =
   'w-full bg-bg border border-border rounded-lg px-4 py-3 text-sm text-primary placeholder-muted outline-none focus:border-accent transition-colors font-body'
 const labelClass = 'block text-xs font-medium text-muted mb-1.5'
 
-export default function Contact() {
+export default function Contact({ preset }: { preset?: { need: Need; at: number } | null }) {
   const [form, setForm] = useState<ContactPayload>(EMPTY_FORM)
   const [errors, setErrors] = useState<string[]>([])
   const [status, setStatus] = useState<Status>('idle')
   const [turnstileToken, setTurnstileToken] = useState('')
   const successRef = useRef<HTMLDivElement>(null)
+
+  // Preselecciona la necesidad cuando se llega desde "Quiero colaborar".
+  useEffect(() => {
+    if (preset) setForm((current) => ({ ...current, need: preset.need }))
+  }, [preset])
 
   // Al enviarse, el botón desaparece: movemos el foco al mensaje de éxito
   // para que el lector de pantalla no se quede huérfano.

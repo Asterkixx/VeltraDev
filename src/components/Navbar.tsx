@@ -7,6 +7,7 @@ const navLinks = [
   { label: 'Servicios', href: '#servicios' },
   { label: 'Áreas', href: '#areas' },
   { label: 'Proceso', href: '#proceso' },
+  { label: 'Colabora', href: '#colabora' },
   { label: 'Contacto', href: '#contacto' },
 ]
 
@@ -40,7 +41,7 @@ export default function Navbar() {
         </div>
 
         {/* Links — desktop */}
-        <ul className="hidden md:flex gap-8">
+        <ul className="hidden md:flex gap-5 lg:gap-8">
           {navLinks.map(({ label, href }) => (
             <li key={href}>
               <a

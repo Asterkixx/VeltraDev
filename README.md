@@ -54,6 +54,7 @@ veltra-dev/
 │   │   ├── Process.tsx
 │   │   ├── Diagnostico.tsx   oferta de entrada (30 min sin costo)
 │   │   ├── Faq.tsx           preguntas frecuentes en acordeón
+│   │   ├── Collab.tsx        sección de colaboradores (#colabora)
 │   │   ├── Contact.tsx       formulario validado
 │   │   ├── Turnstile.tsx     anti-spam opcional
 │   │   └── Footer.tsx
