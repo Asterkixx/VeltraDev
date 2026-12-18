@@ -16,7 +16,7 @@ export default function Hero() {
         <div>
           <div className="fade-up flex items-center gap-2 text-accent text-xs font-medium tracking-widest mb-6">
             <span className="w-6 h-px bg-accent inline-block" />
-            Ingeniería industrial + desarrollo de software
+            Eficiencia operativa + desarrollo de software
           </div>
 
           <h1 className="fade-up delay-1 font-display font-bold text-4xl lg:text-6xl leading-tight tracking-tight mb-6">
