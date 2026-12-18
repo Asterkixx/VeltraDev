@@ -63,7 +63,7 @@ export default function Hero() {
         </div>
 
         {/* Logo visual — en móvil va después del texto para que el CTA quede visible */}
-        <div className="fade-up delay-2 flex justify-center items-center md:order-last">
+        <div className="fade-up delay-2 hidden md:flex justify-center items-center md:order-last">
           <div className="relative flex items-center justify-center w-full max-w-[220px] sm:max-w-[340px] md:max-w-[460px] lg:max-w-[700px] aspect-square">
             {/* Glow ring */}
             <div
