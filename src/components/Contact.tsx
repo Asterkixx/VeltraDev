@@ -240,7 +240,7 @@ export default function Contact({ preset }: { preset?: { need: Need; at: number 
                 <ul
                   id="contact-errors"
                   role="alert"
-                  className="mt-5 space-y-1 text-sm text-red-600 dark:text-red-400"
+                  className="mt-5 space-y-1 text-sm text-danger"
                 >
                   {errors.map((error) => (
                     <li key={error}>{error}</li>
@@ -302,7 +302,7 @@ export default function Contact({ preset }: { preset?: { need: Need; at: number 
               href={whatsappLink('Hola, quiero hablar sobre un proceso que necesito mejorar.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#25D366] text-bg font-display font-semibold text-sm px-5 py-2.5 rounded-lg hover:opacity-85 transition-opacity"
+              className="inline-flex items-center gap-2 bg-[#25D366] text-[#0b0c0d] font-display font-semibold text-sm px-5 py-2.5 rounded-lg hover:opacity-85 transition-opacity"
             >
               {/* WhatsApp icon */}
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

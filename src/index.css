@@ -24,47 +24,51 @@
     color-scheme: light;
 
     --color-bg: 255 255 255;
-    --color-surface: #f6f9fb;
-    --color-border: #e2e8f0;
-    /* #0F766E — 5.5:1 sobre blanco, pasa AA para texto y botones */
-    --color-accent: 15 118 110;
-    --color-accent-2: 13 148 136;
-    /* #4E6B7C — 5.3:1 sobre bg-surface, pasa AA para texto normal */
-    --color-muted: #4e6b7c;
-    --color-primary: #0f1720;
+    --color-surface: #f5f6f7;
+    --color-border: #e3e6ea;
+    /* #16191C — tinta neutra, contraste alto sobre blanco y superficies claras */
+    --color-accent: 22 25 28;
+    --color-accent-2: 90 100 110;
+    /* #5A646E — 5.9:1 sobre blanco y 5.5:1 sobre bg-surface, pasa AA */
+    --color-muted: #5a646e;
+    --color-primary: #111315;
+    --color-danger: #b91c1c;
 
-    --color-surface-hover: #e9eef5;
+    --color-surface-hover: #eceef0;
 
-    --glow-accent: rgba(13, 148, 136, 0.08);
-    --glow-deep: rgba(13, 148, 136, 0.05);
-    --glow-ring: rgba(13, 148, 136, 0);
+    --glow-accent: rgba(17, 19, 21, 0.05);
+    --glow-deep: rgba(100, 116, 139, 0.06);
+    --glow-ring: rgba(17, 19, 21, 0);
 
-    /* Fondo animado del hero, brillo de tarjetas */
-    --aurora-1: rgba(13, 148, 136, 0.22);
-    --aurora-2: rgba(15, 118, 110, 0.14);
-    --glow-card: rgba(13, 148, 136, 0.16);
+    /* Fondo animado del hero, brillo de tarjetas y barrido de botones */
+    --aurora-1: rgba(148, 163, 184, 0.34);
+    --aurora-2: rgba(100, 116, 139, 0.20);
+    --glow-card: rgba(17, 19, 21, 0.07);
+    --btn-shine: rgba(255, 255, 255, 0.34);
   }
 
   .dark {
     color-scheme: dark;
 
-    --color-bg: 7 13 18;
-    --color-surface: #0e1a22;
-    --color-border: #182430;
-    --color-accent: 0 212 200;
-    --color-accent-2: 13 122 107;
-    --color-muted: #6b8899;
-    --color-primary: #e8f0f5;
+    --color-bg: 11 12 13;
+    --color-surface: #141618;
+    --color-border: #26292d;
+    --color-accent: 242 243 244;
+    --color-accent-2: 142 151 159;
+    --color-muted: #8e979f;
+    --color-primary: #f2f3f4;
+    --color-danger: #fca5a5;
 
-    --color-surface-hover: #111e28;
+    --color-surface-hover: #1b1e21;
 
-    --glow-accent: rgba(0, 212, 200, 0.07);
-    --glow-deep: rgba(4, 40, 39, 0.72);
-    --glow-ring: rgba(0, 212, 201, 0);
+    --glow-accent: rgba(242, 243, 244, 0.05);
+    --glow-deep: rgba(148, 163, 184, 0.07);
+    --glow-ring: rgba(242, 243, 244, 0);
 
-    --aurora-1: rgba(0, 212, 200, 0.16);
-    --aurora-2: rgba(4, 120, 130, 0.28);
-    --glow-card: rgba(0, 212, 200, 0.12);
+    --aurora-1: rgba(226, 232, 240, 0.11);
+    --aurora-2: rgba(148, 163, 184, 0.10);
+    --glow-card: rgba(242, 243, 244, 0.08);
+    --btn-shine: rgba(11, 12, 13, 0.18);
   }
 }
 
@@ -182,7 +186,7 @@ html.theme-anim *::after {
   width: 45%;
   pointer-events: none;
   transform: skewX(-18deg);
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  background: linear-gradient(100deg, transparent, var(--btn-shine), transparent);
   transition: left 0.55s ease;
 }
 .btn-shine:hover::after,

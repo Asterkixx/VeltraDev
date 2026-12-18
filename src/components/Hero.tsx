@@ -21,7 +21,9 @@ export default function Hero() {
 
           <h1 className="fade-up delay-1 font-display font-bold text-4xl lg:text-6xl leading-tight tracking-tight mb-6">
             Diagnosticamos tus procesos y{' '}
-            <em className="not-italic text-accent">construimos el sistema</em>{' '}
+            <em className="not-italic text-accent underline decoration-accent/35 decoration-4 underline-offset-[0.14em]">
+              construimos el sistema
+            </em>{' '}
             que los hace funcionar.
           </h1>
 

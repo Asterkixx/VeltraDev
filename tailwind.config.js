@@ -11,6 +11,7 @@ export default {
         border:   'var(--color-border)',
         muted:    'var(--color-muted)',
         primary:  'var(--color-primary)',
+        danger:   'var(--color-danger)',
       },
       fontFamily: {
         display: ['"Space Grotesk"', 'sans-serif'],
