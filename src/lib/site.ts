@@ -6,7 +6,7 @@ export const SITE = {
   name: 'Veltra Dev',
 
   /** Correo del dominio (Cloudflare Email Routing). Vacío = no se muestra. */
-  email: 'contacto@veltradev.com',
+  email: 'contact@veltradev.com',
 
   /** Número en formato internacional, sin '+' ni espacios. */
   whatsapp: '573244217700',

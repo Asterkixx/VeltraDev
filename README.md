@@ -120,8 +120,8 @@ npm run preview:cf
    - `NODE_VERSION` = `20`
 4. **Settings → Environment variables**: agregar las 6 variables de la tabla.
    - `VITE_SITE_URL=https://veltradev.com`
-   - `CONTACT_TO=contacto@veltradev.com`
-   - `CONTACT_FROM=Veltra Dev <contacto@veltradev.com>`
+   - `CONTACT_TO=contact@veltradev.com`
+   - `CONTACT_FROM=Veltra Dev <contact@veltradev.com>`
 5. **Custom domains**: agregar `veltradev.com`.
 
 Cada push a `main` despliega automáticamente.
@@ -131,7 +131,7 @@ Cada push a `main` despliega automáticamente.
 1. **Resend → Domains**: agregar `veltradev.com` y crear los registros DNS que
    indica (SPF, DKIM). Sin dominio verificado, Resend rechaza el envío.
    `onboarding@resend.dev` solo puede enviar al correo dueño de la cuenta.
-2. **Cloudflare → Email Routing**: crear `contacto@veltradev.com` y redirigirlo
+2. **Cloudflare → Email Routing**: crear `contact@veltradev.com` y redirigirlo
    a tu correo personal.
 3. **Turnstile** (recomendado): crear el widget en Cloudflare → Turnstile, y
    copiar la site key a `VITE_TURNSTILE_SITE_KEY` y el secret a

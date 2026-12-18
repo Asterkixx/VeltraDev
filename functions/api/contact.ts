@@ -95,7 +95,7 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      from: env.CONTACT_FROM || 'Veltra Dev <contacto@veltradev.com>',
+      from: env.CONTACT_FROM || 'Veltra Dev <contact@veltradev.com>',
       to: [env.CONTACT_TO],
       reply_to: email,
       subject: `Nuevo contacto: ${name}`,
