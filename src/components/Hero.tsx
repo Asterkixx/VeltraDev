@@ -2,7 +2,7 @@ import logo from '../assets/logo.png'
 
 export default function Hero() {
   return (
-    <section className="relative flex items-center px-8 pt-28 sm:pt-32 pb-16 md:min-h-screen md:pb-20 overflow-hidden">
+    <section className="relative flex items-center px-8 pt-24 pb-10 min-h-svh sm:pt-28 md:min-h-screen md:pt-32 md:pb-20 overflow-hidden">
 
       {/* Fondo animado: dos auroras lentas */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
