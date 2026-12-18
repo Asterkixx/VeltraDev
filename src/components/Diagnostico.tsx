@@ -1,4 +1,5 @@
 import { AGENDA_LINK, SITE, whatsappLink } from '../lib/site'
+import { revealDelay } from '../lib/motion'
 
 const points = [
   {
@@ -30,7 +31,7 @@ export default function Diagnostico() {
     <section id="diagnostico" className="px-8 py-24">
       <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
 
-        <div>
+        <div data-reveal>
           <p className="text-accent text-xs font-medium tracking-widest mb-4">Empieza aquí</p>
           <h2 className="font-display font-bold text-4xl lg:text-5xl tracking-tight mb-4">
             Diagnóstico express, sin costo
@@ -42,7 +43,11 @@ export default function Diagnostico() {
           </p>
         </div>
 
-        <div className="relative bg-surface border border-border p-8 sm:p-10 overflow-hidden">
+        <div
+          data-reveal
+          style={revealDelay(110)}
+          className="relative bg-surface border border-border p-8 sm:p-10 overflow-hidden"
+        >
           <div
             className="absolute top-0 left-1/2 -translate-x-1/2 w-[420px] h-[160px] pointer-events-none"
             style={{
@@ -80,7 +85,7 @@ export default function Diagnostico() {
               href={AGENDA_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-display font-semibold text-sm text-center bg-accent text-bg px-6 py-3 rounded-lg hover:opacity-85 transition-opacity"
+              className="btn-shine font-display font-semibold text-sm text-center bg-accent text-bg px-6 py-3 rounded-lg hover:opacity-85 transition-opacity"
             >
               Agendar diagnóstico
             </a>

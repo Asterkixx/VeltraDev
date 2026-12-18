@@ -1,4 +1,5 @@
 import { SITE } from '../lib/site'
+import { revealDelay } from '../lib/motion'
 
 interface CollabProps {
   /** Marca la necesidad "colaboracion" en el formulario de contacto. */
@@ -35,7 +36,7 @@ export default function Collab({ onCollaborate }: CollabProps) {
         </p>
 
         <div className="grid md:grid-cols-2 gap-px bg-border border border-border mb-10">
-          <div className="bg-surface p-8 sm:p-10">
+          <div data-reveal className="bg-surface p-8 sm:p-10">
             <h3 className="font-display font-semibold text-base text-primary mb-5">
               Perfiles que buscamos
             </h3>
@@ -65,7 +66,7 @@ export default function Collab({ onCollaborate }: CollabProps) {
             </p>
           </div>
 
-          <div className="bg-surface p-8 sm:p-10">
+          <div data-reveal style={revealDelay(90)} className="bg-surface p-8 sm:p-10">
             <h3 className="font-display font-semibold text-base text-primary mb-5">
               Modalidad
             </h3>
@@ -76,11 +77,11 @@ export default function Collab({ onCollaborate }: CollabProps) {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3">
+        <div data-reveal style={revealDelay(160)} className="flex flex-col sm:flex-row gap-3">
           <a
             href="#contacto"
             onClick={onCollaborate}
-            className="font-display font-semibold text-sm text-center bg-accent text-bg px-6 py-3 rounded-lg hover:opacity-85 transition-opacity"
+            className="btn-shine font-display font-semibold text-sm text-center bg-accent text-bg px-6 py-3 rounded-lg hover:opacity-85 transition-opacity"
           >
             Quiero colaborar
           </a>

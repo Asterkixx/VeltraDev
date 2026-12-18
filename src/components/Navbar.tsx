@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import logo from '../assets/logo.png'
 import { useTheme } from '../hooks/useTheme'
 import { SITE } from '../lib/site'
@@ -14,6 +14,9 @@ const navLinks = [
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme()
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState('')
+  const progressRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!open) return
@@ -24,8 +27,69 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [open])
 
+  // Estado del navbar, barra de progreso de lectura y enlace activo.
+  useEffect(() => {
+    let frame = 0
+
+    const update = () => {
+      frame = 0
+      const y = window.scrollY
+      setScrolled(y > 12)
+
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const progress = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${progress})`
+      }
+
+      // La sección activa es la que está justo debajo del navbar. Entre
+      // Proceso y Colabora hay secciones sin enlace (Diagnóstico, Preguntas):
+      // ahí no se resalta ninguno.
+      let current = ''
+      for (const { href } of navLinks) {
+        const section = document.getElementById(href.slice(1))
+        if (!section) continue
+        const rect = section.getBoundingClientRect()
+        if (rect.top <= 120 && rect.bottom > 120) {
+          current = href.slice(1)
+          break
+        }
+      }
+      if (max > 0 && y >= max - 2) {
+        current = navLinks[navLinks.length - 1].href.slice(1)
+      }
+      setActive(current)
+    }
+
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [])
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-bg/85 backdrop-blur-md border-b border-border">
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-border transition-[background-color,box-shadow] duration-300 ${
+        scrolled
+          ? 'bg-bg/95 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.35)]'
+          : 'bg-bg/85 shadow-none'
+      }`}
+    >
+      {/* Barra de progreso de lectura */}
+      <div
+        ref={progressRef}
+        aria-hidden="true"
+        className="absolute top-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-accent will-change-transform"
+      />
+
       <div className="max-w-6xl mx-auto flex items-center justify-between gap-3 px-5 sm:px-8 py-4">
 
         {/* Brand */}
@@ -42,16 +106,24 @@ export default function Navbar() {
 
         {/* Links — desktop */}
         <ul className="hidden md:flex gap-5 lg:gap-8">
-          {navLinks.map(({ label, href }) => (
-            <li key={href}>
-              <a
-                href={href}
-                className="text-sm text-muted hover:text-accent transition-colors duration-200"
-              >
-                {label}
-              </a>
-            </li>
-          ))}
+          {navLinks.map(({ label, href }) => {
+            const isActive = active === href.slice(1)
+            return (
+              <li key={href}>
+                <a
+                  href={href}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`relative text-sm transition-colors duration-200 after:absolute after:-bottom-1.5 after:left-0 after:right-0 after:h-px after:origin-center after:bg-accent after:transition-transform after:duration-300 ${
+                    isActive
+                      ? 'text-accent after:scale-x-100'
+                      : 'text-muted hover:text-accent after:scale-x-0'
+                  }`}
+                >
+                  {label}
+                </a>
+              </li>
+            )
+          })}
         </ul>
 
         {/* Acciones: tema + CTA + menú móvil */}
@@ -86,7 +158,7 @@ export default function Navbar() {
 
           <a
             href="#diagnostico"
-            className="hidden sm:inline-block font-display text-xs font-semibold bg-accent text-bg px-5 py-2 rounded-md hover:opacity-85 transition-opacity"
+            className="btn-shine hidden sm:inline-block font-display text-xs font-semibold bg-accent text-bg px-5 py-2 rounded-md hover:opacity-85 transition-opacity"
           >
             Diagnóstico gratis
           </a>
@@ -123,23 +195,29 @@ export default function Navbar() {
       {open && (
         <div id="menu-movil" className="md:hidden border-t border-border bg-bg">
           <ul className="px-5 py-2">
-            {navLinks.map(({ label, href }) => (
-              <li key={href}>
-                <a
-                  href={href}
-                  onClick={() => setOpen(false)}
-                  className="block py-3 text-sm text-muted hover:text-accent transition-colors duration-200"
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
+            {navLinks.map(({ label, href }) => {
+              const isActive = active === href.slice(1)
+              return (
+                <li key={href}>
+                  <a
+                    href={href}
+                    onClick={() => setOpen(false)}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`block py-3 text-sm transition-colors duration-200 ${
+                      isActive ? 'text-accent font-medium' : 'text-muted hover:text-accent'
+                    }`}
+                  >
+                    {label}
+                  </a>
+                </li>
+              )
+            })}
           </ul>
           <div className="px-5 pb-5">
             <a
               href="#diagnostico"
               onClick={() => setOpen(false)}
-              className="block text-center font-display text-sm font-semibold bg-accent text-bg px-5 py-3 rounded-md hover:opacity-85 transition-opacity"
+              className="btn-shine block text-center font-display text-sm font-semibold bg-accent text-bg px-5 py-3 rounded-md hover:opacity-85 transition-opacity"
             >
               Diagnóstico gratis
             </a>

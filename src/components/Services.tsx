@@ -1,3 +1,5 @@
+import { revealDelay, trackGlow } from '../lib/motion'
+
 interface Service {
   title: string
   description: string
@@ -119,10 +121,13 @@ export default function Services() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border">
-              {group.services.map(({ title, description, icon }) => (
+              {group.services.map(({ title, description, icon }, index) => (
                 <div
                   key={title}
-                  className="bg-surface hover:bg-[var(--color-surface-hover)] transition-colors duration-200 p-9"
+                  data-reveal
+                  style={revealDelay(index * 70)}
+                  onPointerMove={trackGlow}
+                  className="glow-card bg-surface hover:bg-[var(--color-surface-hover)] transition-colors duration-200 p-9"
                 >
                   <div className="w-10 h-10 flex items-center justify-center mb-5">{icon}</div>
                   <h4 className="font-display font-semibold text-base text-primary mb-2">{title}</h4>

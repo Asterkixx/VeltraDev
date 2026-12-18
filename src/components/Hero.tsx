@@ -4,16 +4,11 @@ export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-center px-8 pt-28 sm:pt-32 pb-20 overflow-hidden">
 
-      {/* Glow background */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: `
-            radial-gradient(ellipse 60% 55% at 72% 40%, var(--glow-accent) 0%, transparent 60%),
-            radial-gradient(ellipse 40% 35% at 25% 65%, var(--glow-deep) 0%, transparent 50%)
-          `,
-        }}
-      />
+      {/* Fondo animado: dos auroras lentas */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div className="hero-aurora hero-aurora-1" />
+        <div className="hero-aurora hero-aurora-2" />
+      </div>
 
       <div className="relative max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-12 md:gap-20 items-center">
 
@@ -38,15 +33,29 @@ export default function Hero() {
           <div className="fade-up delay-3 flex items-center gap-6 flex-wrap">
             <a
               href="#diagnostico"
-              className="font-display font-semibold bg-accent text-bg px-7 py-3 rounded-lg hover:opacity-85 transition-opacity"
+              className="btn-shine font-display font-semibold bg-accent text-bg px-7 py-3 rounded-lg hover:opacity-85 transition-opacity"
             >
               Agendar diagnóstico
             </a>
             <a
               href="#servicios"
-              className="text-primary text-sm border-b border-border pb-px hover:text-accent hover:border-accent transition-colors"
+              className="group inline-flex items-center gap-1.5 text-primary text-sm border-b border-border pb-px hover:text-accent hover:border-accent transition-colors"
             >
               Ver servicios
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
             </a>
           </div>
         </div>
@@ -56,9 +65,9 @@ export default function Hero() {
           <div className="relative flex items-center justify-center w-full max-w-[220px] sm:max-w-[340px] md:max-w-[460px] lg:max-w-[700px] aspect-square">
             {/* Glow ring */}
             <div
-              className="absolute inset-[-30px] rounded-full"
+              className="hero-halo absolute inset-[-30px] rounded-full"
               style={{
-                background: 'radial-gradient(ellipse at center, var(--glow-ring) 0%, transparent 50%)',
+                background: 'radial-gradient(circle at center, var(--aurora-1) 0%, transparent 60%)',
               }}
             />
             {/* React 18 no reconoce `fetchPriority`: el atributo va en

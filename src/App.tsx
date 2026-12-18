@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useReveal } from './hooks/useReveal'
 import Navbar     from './components/Navbar'
 import Hero       from './components/Hero'
 import Stats      from './components/Stats'
@@ -16,6 +17,8 @@ export default function App() {
   // "at" cambia en cada clic para que Contact vuelva a aplicar la necesidad
   // aunque ya se hubiera elegido antes.
   const [contactPreset, setContactPreset] = useState<{ need: Need; at: number } | null>(null)
+
+  useReveal()
 
   return (
     <>

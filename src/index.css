@@ -38,6 +38,11 @@
     --glow-accent: rgba(13, 148, 136, 0.08);
     --glow-deep: rgba(13, 148, 136, 0.05);
     --glow-ring: rgba(13, 148, 136, 0);
+
+    /* Fondo animado del hero, brillo de tarjetas */
+    --aurora-1: rgba(13, 148, 136, 0.22);
+    --aurora-2: rgba(15, 118, 110, 0.14);
+    --glow-card: rgba(13, 148, 136, 0.16);
   }
 
   .dark {
@@ -56,6 +61,10 @@
     --glow-accent: rgba(0, 212, 200, 0.07);
     --glow-deep: rgba(4, 40, 39, 0.72);
     --glow-ring: rgba(0, 212, 201, 0);
+
+    --aurora-1: rgba(0, 212, 200, 0.16);
+    --aurora-2: rgba(4, 120, 130, 0.28);
+    --glow-card: rgba(0, 212, 200, 0.12);
   }
 }
 
@@ -73,7 +82,170 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
+/* Transición suave de colores solo mientras se cambia de tema (la añade useTheme) */
+html.theme-anim,
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+/* ── Revelado al hacer scroll ──────────────────────────────────────────── */
+/* El estado inicial oculto solo aplica con JS: sin JS (o para buscadores que
+   no ejecutan scripts) el HTML pre-renderizado queda visible. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Hero: auroras y halo ──────────────────────────────────────────────── */
+.hero-aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  will-change: transform;
+}
+.hero-aurora-1 {
+  width: 42rem;
+  height: 42rem;
+  top: -12rem;
+  right: -12rem;
+  background: radial-gradient(circle, var(--aurora-1) 0%, transparent 65%);
+  animation: auroraA 24s ease-in-out infinite alternate;
+}
+.hero-aurora-2 {
+  width: 32rem;
+  height: 32rem;
+  bottom: -10rem;
+  left: -10rem;
+  background: radial-gradient(circle, var(--aurora-2) 0%, transparent 65%);
+  animation: auroraB 30s ease-in-out infinite alternate;
+}
+@keyframes auroraA {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-7%, 9%, 0) scale(1.12); }
+}
+@keyframes auroraB {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(9%, -7%, 0) scale(1.15); }
+}
+.hero-halo {
+  animation: halo 6.5s ease-in-out infinite;
+}
+@keyframes halo {
+  0%, 100% { transform: scale(0.94); opacity: 0.7; }
+  50%      { transform: scale(1.06); opacity: 1; }
+}
+
+/* ── Tarjetas con brillo que sigue al cursor ───────────────────────────── */
+.glow-card {
+  position: relative;
+  isolation: isolate;
+}
+.glow-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    var(--glow-card) 0%,
+    transparent 70%
+  );
+}
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+/* ── Botones: barrido de brillo ────────────────────────────────────────── */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -70%;
+  width: 45%;
+  pointer-events: none;
+  transform: skewX(-18deg);
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transition: left 0.55s ease;
+}
+.btn-shine:hover::after,
+.btn-shine:focus-visible::after {
+  left: 140%;
+}
+
+/* ── Proceso: conectores que se dibujan ────────────────────────────────── */
+.js .process-seg {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.6s ease 0.2s;
+}
+.js [data-reveal].is-visible .process-seg {
+  transform: scaleX(1);
+}
+
+/* ── FAQ y confirmación del formulario ─────────────────────────────────── */
+details[open] .faq-answer {
+  animation: faqOpen 0.28s ease both;
+}
+@keyframes faqOpen {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+.check-pop {
+  animation: checkPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes checkPop {
+  0%   { transform: scale(0.4); opacity: 0; }
+  60%  { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .fade-up { animation: none; }
-  html { scroll-behavior: auto; }
+  .fade-up,
+  details[open] .faq-answer,
+  .check-pop,
+  .hero-halo,
+  .hero-aurora,
+  .animate-spin {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .js .process-seg {
+    transform: none;
+    transition: none;
+  }
+  .btn-shine::after,
+  .glow-card::before {
+    display: none;
+  }
+  html.theme-anim,
+  html.theme-anim *,
+  html.theme-anim *::before,
+  html.theme-anim *::after {
+    transition: none;
+  }
 }

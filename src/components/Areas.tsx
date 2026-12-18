@@ -1,3 +1,5 @@
+import { revealDelay, trackGlow } from '../lib/motion'
+
 interface Area {
   title: string
   description: string
@@ -59,7 +61,10 @@ export default function Areas() {
           {areas.map(({ title, description }, index) => (
             <div
               key={title}
-              className="bg-surface hover:bg-[var(--color-surface-hover)] transition-colors duration-200 p-9"
+              data-reveal
+              style={revealDelay(index * 70)}
+              onPointerMove={trackGlow}
+              className="glow-card bg-surface hover:bg-[var(--color-surface-hover)] transition-colors duration-200 p-9"
             >
               <span className="font-display text-xs font-medium text-accent tracking-widest">
                 {String(index + 1).padStart(2, '0')}

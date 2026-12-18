@@ -1,4 +1,5 @@
 import { FAQS } from '../lib/faq'
+import { revealDelay } from '../lib/motion'
 
 export default function Faq() {
   return (
@@ -23,8 +24,8 @@ export default function Faq() {
         </div>
 
         <div className="border-y border-border divide-y divide-border">
-          {FAQS.map(({ question, answer }) => (
-            <details key={question} className="group">
+          {FAQS.map(({ question, answer }, index) => (
+            <details key={question} data-reveal style={revealDelay(index * 60)} className="group">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
                 <span className="font-display font-semibold text-base text-primary group-open:text-accent transition-colors">
                   {question}
@@ -46,7 +47,7 @@ export default function Faq() {
                   </svg>
                 </span>
               </summary>
-              <p className="pb-5 pr-10 text-muted text-sm leading-relaxed">{answer}</p>
+              <p className="faq-answer pb-5 pr-10 text-muted text-sm leading-relaxed">{answer}</p>
             </details>
           ))}
         </div>

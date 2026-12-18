@@ -37,7 +37,15 @@ export function useTheme() {
     }
   }, [theme])
 
-  const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))
+  const toggleTheme = () => {
+    const root = document.documentElement
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!reduceMotion) {
+      root.classList.add('theme-anim')
+      window.setTimeout(() => root.classList.remove('theme-anim'), 260)
+    }
+    setTheme((t) => (t === 'dark' ? 'light' : 'dark'))
+  }
 
   return { theme, toggleTheme }
 }

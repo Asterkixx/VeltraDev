@@ -83,7 +83,10 @@ export default function Contact({ preset }: { preset?: { need: Need; at: number 
   return (
     <section id="contacto" className="px-8 py-24">
       <div className="max-w-6xl mx-auto">
-        <div className="relative bg-surface border border-border p-8 sm:p-12 lg:p-16 overflow-hidden">
+        <div
+          data-reveal
+          className="relative bg-surface border border-border p-8 sm:p-12 lg:p-16 overflow-hidden"
+        >
 
           {/* Glow top */}
           <div
@@ -110,6 +113,23 @@ export default function Contact({ preset }: { preset?: { need: Need; at: number 
               className="relative max-w-xl mx-auto mt-10 text-center"
               aria-live="polite"
             >
+              <div
+                className="check-pop mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent"
+                aria-hidden="true"
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
+              </div>
               <p className="text-accent font-display font-semibold text-lg">
                 Recibimos tu mensaje. Te escribimos en menos de 24 horas hábiles.
               </p>
@@ -232,9 +252,35 @@ export default function Contact({ preset }: { preset?: { need: Need; at: number 
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="font-display font-semibold text-sm bg-accent text-bg px-7 py-3 rounded-lg hover:opacity-85 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="btn-shine inline-flex items-center justify-center font-display font-semibold text-sm bg-accent text-bg px-7 py-3 rounded-lg hover:opacity-85 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  {status === 'submitting' ? 'Enviando…' : 'Enviar mensaje'}
+                  {status === 'submitting' ? (
+                    <>
+                      <svg
+                        className="animate-spin -ml-0.5 mr-2 h-4 w-4"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="3"
+                        />
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"
+                        />
+                      </svg>
+                      Enviando…
+                    </>
+                  ) : (
+                    'Enviar mensaje'
+                  )}
                 </button>
                 <p className="text-muted text-xs leading-relaxed">
                   Al enviar aceptas la{' '}

@@ -1,3 +1,5 @@
+import { revealDelay } from '../lib/motion'
+
 interface Step {
   num: string
   title: string
@@ -45,9 +47,15 @@ export default function Process() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-          {steps.map(({ num, title, description }) => (
-            <div key={num}>
-              <div className="w-10 h-10 rounded-full border border-border bg-bg flex items-center justify-center font-display font-semibold text-sm text-accent mb-5">
+          {steps.map(({ num, title, description }, index) => (
+            <div key={num} data-reveal style={revealDelay(index * 110)} className="relative">
+              {index < steps.length - 1 && (
+                <div
+                  aria-hidden="true"
+                  className="process-seg hidden lg:block absolute top-5 left-5 -right-10 h-px bg-accent/30"
+                />
+              )}
+              <div className="relative z-10 w-10 h-10 rounded-full border border-border bg-bg flex items-center justify-center font-display font-semibold text-sm text-accent mb-5 transition-colors duration-200 hover:border-accent">
                 {num}
               </div>
               <h3 className="font-display font-semibold text-base text-primary mb-2">{title}</h3>
